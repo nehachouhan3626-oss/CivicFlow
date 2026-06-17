@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Civic Complaint Prioritization"
+version = "1.0.0"
+id = "artifacts/civic-complaints"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24084
+
+[services.development]
+run = "pnpm --filter @workspace/civic-complaints run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/civic-complaints", "run", "build" ]
+publicDir = "artifacts/civic-complaints/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24084"
+BASE_PATH = "/"

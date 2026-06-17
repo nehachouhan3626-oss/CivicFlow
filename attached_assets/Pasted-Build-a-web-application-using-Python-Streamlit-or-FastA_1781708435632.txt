@@ -1,0 +1,32 @@
+Build a web application using Python (Streamlit or FastAPI for the backend) and HTML/JS for a modern, sleek frontend. The app is a "Public Complaint Prioritization System" designed for smart governance. It uses the Gemini API to automate, prioritize, and manage civic issues.
+
+### Core Features to Implement:
+
+1. **Feature 1: Image-Based Complaints (Multimodal AI)**
+- Allow users to upload images of civic issues: Potholes, Garbage dumps, Broken roads, Water leakage.
+- Use Gemini to analyze the image, detect the problem, and automatically generate a structured title and description for the complaint.
+
+2. **Feature 2: AI Impact Score & Severity Detection**
+- When a complaint text or image is processed, Gemini must analyze and output:
+  - Category (e.g., Water Infrastructure, Roads, Sanitation, Public Safety)
+  - Severity Level (Low, Medium, High, Critical)
+  - Estimated Impact Metrics: People affected (e.g., 500+ residents), Safety risk, and Environmental risk.
+  - Suggested Department (e.g., Municipal Water Department, Public Works)
+- Automatically calculate an internal Priority Score based on these metrics.
+
+3. **Feature 3: Duplicate Detection & Smart Merging**
+- Implement a mock backend database or data structure.
+- If multiple complaints are submitted about the same location and issue (e.g., 20 people reporting the same pothole), the system should:
+  - Merge the complaints into a single master ticket.
+  - Dynamically increase the priority score of that ticket based on the volume of duplicate complaints.
+
+4. **Feature 4: Smart Dashboard for Officials**
+- Create a clean, interactive admin dashboard displaying:
+  - Metrics/Counters for Critical complaints vs. Pending complaints.
+  - A mock Heatmap or interactive map layout showing issue clusters.
+  - A bar chart showing Department-wise workload distribution.
+
+### Tech Stack & Integration Preferences:
+- Use Streamlit for a rapid, highly interactive UI, or a fast Python backend with a modern dark-themed frontend dashboard.
+- Integrate the official Google GenAI/Gemini SDK. Use a text prompt fallback for text inputs ("Water pipeline burst near school. Road flooded.") and multimodal prompts for image uploads.
+- Provide pre-set demo buttons (e.g., "Simulate 20 Duplicate Pothole Reports") so I can easily demonstrate the features to hackathon judges within a 4-hour MVP scope.
