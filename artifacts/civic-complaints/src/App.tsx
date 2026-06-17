@@ -9,6 +9,7 @@ import { Dashboard } from "@/pages/dashboard";
 import { ComplaintsList } from "@/pages/complaints-list";
 import { ComplaintDetail } from "@/pages/complaint-detail";
 import { ComplaintNew } from "@/pages/complaint-new";
+import { MyComplaints } from "@/pages/my-complaints";
 
 const queryClient = new QueryClient();
 
@@ -17,9 +18,10 @@ function Router() {
     <Layout>
       <Switch>
         <Route path="/" component={Dashboard} />
-        <Route path="/complaints" component={ComplaintsList} />
         <Route path="/complaints/new" component={ComplaintNew} />
         <Route path="/complaints/:id" component={ComplaintDetail} />
+        <Route path="/complaints" component={ComplaintsList} />
+        <Route path="/my-complaints" component={MyComplaints} />
         <Route component={NotFound} />
       </Switch>
     </Layout>

@@ -21,7 +21,6 @@ import {
   Calendar, 
   Copy, 
   MapPin, 
-  ShieldAlert, 
   Users, 
   ArrowUpCircle,
   Building,
@@ -32,6 +31,7 @@ import {
 import { getSeverityColor, getStatusColor } from "@/lib/colors";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
+import { LocationMapPicker } from "@/components/location-map";
 
 export function ComplaintDetail() {
   const [, params] = useRoute("/complaints/:id");
@@ -174,8 +174,25 @@ export function ComplaintDetail() {
                   <p className="text-sm text-muted-foreground flex items-center gap-2 mt-1">
                     <Calendar className="w-3 h-3" /> Reported {format(new Date(complaint.createdAt), "MMM d, yyyy HH:mm")}
                   </p>
+                  {complaint.latitude && complaint.longitude && (
+                    <p className="text-xs text-muted-foreground mt-1">
+                      📍 {(complaint.latitude as number).toFixed(5)}, {(complaint.longitude as number).toFixed(5)}
+                    </p>
+                  )}
                 </div>
               </div>
+
+              {(complaint.latitude && complaint.longitude) && (
+                <div>
+                  <h3 className="font-medium text-sm text-muted-foreground mb-2">Location on Map</h3>
+                  <LocationMapPicker
+                    latitude={complaint.latitude as number}
+                    longitude={complaint.longitude as number}
+                    readonly
+                    height="220px"
+                  />
+                </div>
+              )}
 
               <Separator className="bg-border" />
 

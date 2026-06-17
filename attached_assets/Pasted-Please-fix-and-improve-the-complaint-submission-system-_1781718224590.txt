@@ -1,0 +1,52 @@
+Please fix and improve the complaint submission system with the following requirements:
+
+1. **Structured Data Auto-Fill Issue**
+
+   * The AI currently claims that it has auto-filled structured complaint data, but the fields are not actually being populated.
+   * Fix this so that AI-extracted fields are automatically filled into the form correctly.
+   * Fields should include complaint category, priority, location, description, department, and any other relevant structured information.
+
+2. **User Authentication & Complaint History**
+
+   * Add a complete user authentication system (Sign Up, Login, Logout).
+   * Each complaint must be linked to the logged-in user.
+   * Users should be able to view their complaint history, status updates, and complaint details from a dashboard.
+   * Complaint data should persist in the database.
+
+3. **Interactive Map Integration**
+
+   * Add an interactive map on the complaint submission page.
+   * Users should be able to:
+
+     * Select the complaint location by clicking on the map.
+     * Automatically capture latitude and longitude.
+     * View the selected location before submitting.
+   * Display the complaint location on the complaint details page as well.
+
+4. **Database Updates**
+
+   * Update the database schema to support:
+
+     * User accounts
+     * Complaint ownership
+     * Latitude and longitude coordinates
+     * Complaint history and status tracking
+
+5. **UI/UX Improvements**
+
+   * Ensure all new features are fully integrated into the existing UI.
+   * Validate all forms properly.
+   * Show clear success/error messages.
+   * Make the application responsive for mobile and desktop.
+
+6. **Testing**
+
+   * Verify that:
+
+     * AI auto-fill works correctly.
+     * Authentication works correctly.
+     * Complaint history is saved and displayed.
+     * Map location selection works.
+     * Complaint data is stored and retrieved correctly.
+
+Implement all required frontend, backend, database, and API changes so the application works end-to-end without placeholders or incomplete functionality.

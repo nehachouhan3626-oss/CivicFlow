@@ -80,12 +80,17 @@ router.post("/complaints", async (req, res): Promise<void> => {
     }
   }
 
+  const userId = req.isAuthenticated() ? req.user.id : null;
+
   const [complaint] = await db
     .insert(complaintsTable)
     .values({
+      userId: userId ?? null,
       title: data.title,
       description: data.description,
       location: data.location ?? "Unknown",
+      latitude: (data as Record<string, unknown>).latitude as number ?? null,
+      longitude: (data as Record<string, unknown>).longitude as number ?? null,
       category: data.category ?? "General",
       severity: data.severity ?? "Medium",
       department: data.department ?? "General Administration",

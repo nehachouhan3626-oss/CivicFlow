@@ -1,9 +1,10 @@
-import { pgTable, text, serial, timestamp, integer, real, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, timestamp, integer, real, boolean, doublePrecision, varchar } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
 export const complaintsTable = pgTable("complaints", {
   id: serial("id").primaryKey(),
+  userId: varchar("user_id"),
   title: text("title").notNull(),
   description: text("description").notNull(),
   category: text("category").notNull().default("General"),
@@ -17,6 +18,8 @@ export const complaintsTable = pgTable("complaints", {
   duplicateCount: integer("duplicate_count").notNull().default(0),
   upvotes: integer("upvotes").notNull().default(0),
   location: text("location").notNull().default("Unknown"),
+  latitude: doublePrecision("latitude"),
+  longitude: doublePrecision("longitude"),
   imageBase64: text("image_base64"),
   imageMimeType: text("image_mime_type"),
   masterComplaintId: integer("master_complaint_id"),
