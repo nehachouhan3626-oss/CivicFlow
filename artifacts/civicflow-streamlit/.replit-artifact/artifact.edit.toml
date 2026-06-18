@@ -1,0 +1,17 @@
+kind = "web"
+previewPath = "/civicflow-demo"
+title = "CivicFlow Streamlit Demo"
+version = "1.0.0"
+id = "artifacts/civicflow-streamlit"
+router = "path"
+
+[[services]]
+name = "web"
+paths = ["/civicflow-demo"]
+localPort = 5000
+
+[services.development]
+run = "cd artifacts/civicflow-streamlit && streamlit run app.py --server.port 5000 --server.baseUrlPath /civicflow-demo"
+
+[services.env]
+PORT = "5000"

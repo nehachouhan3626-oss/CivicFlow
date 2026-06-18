@@ -1,0 +1,31 @@
+You are an elite, hyper-efficient full-stack engineer building "CivicFlow" — a Public Complaint Prioritization System for smart governance. Build this as a complete, fully functioning, ultra-compact single-file Streamlit application (app.py) using an embedded SQLite database (civicflow.db) and the official google-genai SDK.
+
+CRITICAL REPLIT RESOURCE CONSTRAINT: Write highly dense, concise Python code. Eliminate all code block comments, unnecessary whitespace, or conversational fluff. Use minimal styling overhead while delivering absolute end-to-end functionality in a single file to prevent execution time-outs.
+
+### Database Schema
+Create a thread-safe sqlite3 database initialization function for:
+1. `users` (id, username, password)
+2. `complaints` (id, user_id, title, description, category, severity, priority_score, department, lat, lon, status, duplicates_count, env_risk_level, env_impact_summary, immediate_action, created_at)
+
+### Feature Implementations:
+
+1. COMPACT USER AUTHENTICATION
+- Simple sidebar forms for Signup / Login using st.session_state tracking. Map logged-in user_id directly to complaint ownership.
+
+2. COMPLAINT SUBMISSION & REAL-TIME GEMINI AUTO-FILL
+- Provide a file uploader, manual text inputs, and a basic coordinate/map selector (st.map/st.number_input fallback).
+- Use `gemini-2.5-flash` with a strict Pydantic `response_schema` ensuring structured output returns: title, description, category, severity, suggested_department, environmental_risk_level, environmental_impact_summary, and immediate_safety_action.
+- Instantly save these fields into st.session_state keys to cleanly auto-populate the visible submission form inputs for validation before saving.
+
+3. RADIAL DUPLICATE MERGING & DYNAMIC SORTING GRID
+- On submission, perform a rapid geospatial check (~0.0005 coordinate delta) for existing complaints in the same category. If found, increment duplicates_count and scale priority_score dynamically.
+- **Dynamic Sequence Selector:** On the Admin Dashboard, provide a selectbox option: "Sort Sequence: [Newest First, Highest Priority Score First]". Re-render the complaints grid sequentially based on this interactive user selection.
+
+4. ADMINISTRATIVE TOOLS & EXECUTIVE PRINTS
+- **Simulated Push Alerts:** When updating a ticket status to "Resolved" or "Escalate", trigger a prominent st.toast notification showcasing a simulated text alert sent to the citizen.
+- **Non-Technical Executive Report:** Provide a button to download a clean, human-readable HTML document layout summarizing active workloads, high-risk environmental alerts, and resolution metrics (rather than a raw technical CSV) so non-technical management can print and review it instantly.
+
+5. ONE-CLICK HACKATHON DEMO MODE
+- A prominent button: "🔥 Run Judge Demo". Programmatically seed the database with a cluster of 20 duplicate complaints to showcase live radial merging, priority score compounding, and immediate sorting re-evaluation.
+
+Provide the complete, self-contained, minimized code block for app.py now. Do not write placeholders. Do not split the code into segments.
