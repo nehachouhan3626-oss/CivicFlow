@@ -40,6 +40,8 @@ export interface Complaint {
   peopleAffected: number;
   safetyRisk: string;
   environmentalRisk: string;
+  /** @nullable */
+  environmentalImpactSummary?: string | null;
   duplicateCount: number;
   upvotes: number;
   location: string;
@@ -68,6 +70,7 @@ export interface ComplaintInput {
   peopleAffected?: number;
   safetyRisk?: string;
   environmentalRisk?: string;
+  environmentalImpactSummary?: string;
   priorityScore?: number;
   latitude?: number;
   longitude?: number;
@@ -117,6 +120,7 @@ export interface AIAnalysisResult {
   peopleAffected: number;
   safetyRisk: string;
   environmentalRisk: string;
+  environmentalImpactSummary?: string;
   priorityScore: number;
 }
 

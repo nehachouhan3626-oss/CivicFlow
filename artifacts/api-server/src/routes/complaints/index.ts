@@ -32,7 +32,10 @@ router.get("/complaints", async (req, res): Promise<void> => {
     .select()
     .from(complaintsTable)
     .where(conditions.length > 0 ? and(...conditions) : undefined)
-    .orderBy(desc(complaintsTable.priorityScore));
+    .orderBy(
+      sql`CASE severity WHEN 'Critical' THEN 1 WHEN 'High' THEN 2 WHEN 'Medium' THEN 3 ELSE 4 END ASC`,
+      desc(complaintsTable.createdAt)
+    );
 
   res.json(complaints);
 });
@@ -82,6 +85,7 @@ router.post("/complaints", async (req, res): Promise<void> => {
 
   const userId = req.isAuthenticated() ? req.user.id : null;
 
+  const anyData = data as Record<string, unknown>;
   const [complaint] = await db
     .insert(complaintsTable)
     .values({
@@ -89,14 +93,15 @@ router.post("/complaints", async (req, res): Promise<void> => {
       title: data.title,
       description: data.description,
       location: data.location ?? "Unknown",
-      latitude: (data as Record<string, unknown>).latitude as number ?? null,
-      longitude: (data as Record<string, unknown>).longitude as number ?? null,
+      latitude: anyData.latitude as number ?? null,
+      longitude: anyData.longitude as number ?? null,
       category: data.category ?? "General",
       severity: data.severity ?? "Medium",
       department: data.department ?? "General Administration",
       peopleAffected: data.peopleAffected ?? 0,
       safetyRisk: data.safetyRisk ?? "Low",
       environmentalRisk: data.environmentalRisk ?? "Low",
+      environmentalImpactSummary: anyData.environmentalImpactSummary as string ?? null,
       priorityScore: data.priorityScore ?? computePriorityScore(data.severity ?? "Medium", data.peopleAffected ?? 0),
       imageBase64: data.imageBase64 ?? null,
       imageMimeType: data.imageMimeType ?? null,

@@ -1,0 +1,18 @@
+The system cut off mid-task during the previous implementation loop. Please do NOT rewrite existing codebase logic from scratch. Instead, read the existing files, preserve the work done, and incrementally apply the fixes and new feature requests listed below using a highly credit-optimized, token-saving approach.
+
+### 1. Resume & Fix Existing Cut-off Scope:
+- **Fix AI Auto-Fill:** Ensure Gemini-extracted fields (category, priority, suggested department, short summary, latitude, longitude) are properly populated dynamically into the complaint submission form state rather than just generating mock textual confirmations.
+- **User Auth & Persistence:** Validate that the User Authentication backend (Sign Up, Login, Logout) maps uniquely to complaint ownership records, and that all user ticket histories persist seamlessly in the database.
+- **Form Validation & UI Cleanup:** Ensure that all responsive Tailwind UI forms contain accurate client/server-side validation with clear, concise success or error toasts.
+
+### 2. New Optimization & Map Features:
+- **Precision Map Geocoding:** Enhance the interactive Leaflet/Mapbox integration. When a user manually inputs or enters a textual location/area into the submission field, immediately use a lightweight geocoding layout to center the map and drop an exact pin at those specific coordinates, automatically updating the latitude and longitude parameters.
+- **Triage Matrix (Sequence & Priority Sort):** Update the Officer and Admin Dashboard arrays. The complaints view must be organized sequentially (chronological sorting by submission date/time) and prioritized intelligently (grouped dynamically by Critical -> High -> Medium -> Low priority scores).
+- **Automated Metadata Context (Environmental Risk):** Expand the Gemini extraction block. When parsing a complaint text or image, explicitly instruct Gemini to evaluate situational metadata to fill out an 'environmental_risk_level' and 'environmental_impact_summary' (e.g., detecting if an issue leads to water wastage, toxic stagnation, or ecosystem damage) automatically without manual user checkboxes.
+
+### 3. Credit-Optimized Additional High-Impact Features:
+- **SMS/WhatsApp Notification Mock:** To add a killer presentation detail with zero heavy third-party overhead, create an automated "Simulated SMS Alert Trigger." When an officer marks an issue as "Resolved" or an Admin escalates it to "Critical," display a visual simulation overlay toast showing a simulated real-time text alert sent directly to the reporting citizen's phone number.
+- **Export Executive Report Button:** Add a simple "Export CSV/PDF Summary" button on the Admin Analytics page that instantly aggregates all active department workloads and resolution trends into a clean document layout. This provides an excellent demo point for judges.
+
+### Implementation Protocol:
+- Please check the existing directory structure first. Only rewrite functions or blocks that require direct injection of this new logic. Keep terminal dependency installations minimal to preserve runtime credits. Show a plan checklist before executing modifications.

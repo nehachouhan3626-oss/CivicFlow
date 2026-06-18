@@ -15,5 +15,6 @@ export interface AIAnalysisResult {
   peopleAffected: number;
   safetyRisk: string;
   environmentalRisk: string;
+  environmentalImpactSummary?: string;
   priorityScore: number;
 }

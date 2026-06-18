@@ -76,6 +76,7 @@ export const ListComplaintsResponseItem = zod.object({
   "peopleAffected": zod.number(),
   "safetyRisk": zod.string(),
   "environmentalRisk": zod.string(),
+  "environmentalImpactSummary": zod.string().nullish(),
   "duplicateCount": zod.number(),
   "upvotes": zod.number(),
   "location": zod.string(),
@@ -104,6 +105,7 @@ export const CreateComplaintBody = zod.object({
   "peopleAffected": zod.number().optional(),
   "safetyRisk": zod.string().optional(),
   "environmentalRisk": zod.string().optional(),
+  "environmentalImpactSummary": zod.string().optional(),
   "priorityScore": zod.number().optional(),
   "latitude": zod.number().optional(),
   "longitude": zod.number().optional(),
@@ -132,6 +134,7 @@ export const GetComplaintResponse = zod.object({
   "peopleAffected": zod.number(),
   "safetyRisk": zod.string(),
   "environmentalRisk": zod.string(),
+  "environmentalImpactSummary": zod.string().nullish(),
   "duplicateCount": zod.number(),
   "upvotes": zod.number(),
   "location": zod.string(),
@@ -172,6 +175,7 @@ export const UpdateComplaintStatusResponse = zod.object({
   "peopleAffected": zod.number(),
   "safetyRisk": zod.string(),
   "environmentalRisk": zod.string(),
+  "environmentalImpactSummary": zod.string().nullish(),
   "duplicateCount": zod.number(),
   "upvotes": zod.number(),
   "location": zod.string(),
@@ -214,6 +218,7 @@ export const UpvoteComplaintResponse = zod.object({
   "peopleAffected": zod.number(),
   "safetyRisk": zod.string(),
   "environmentalRisk": zod.string(),
+  "environmentalImpactSummary": zod.string().nullish(),
   "duplicateCount": zod.number(),
   "upvotes": zod.number(),
   "location": zod.string(),
@@ -286,6 +291,7 @@ export const AnalyzeComplaintTextResponse = zod.object({
   "peopleAffected": zod.number(),
   "safetyRisk": zod.string(),
   "environmentalRisk": zod.string(),
+  "environmentalImpactSummary": zod.string().optional(),
   "priorityScore": zod.number()
 })
 
@@ -308,6 +314,7 @@ export const AnalyzeComplaintImageResponse = zod.object({
   "peopleAffected": zod.number(),
   "safetyRisk": zod.string(),
   "environmentalRisk": zod.string(),
+  "environmentalImpactSummary": zod.string().optional(),
   "priorityScore": zod.number()
 })
 
@@ -333,6 +340,7 @@ export const SimulateDuplicatesResponse = zod.object({
   "peopleAffected": zod.number(),
   "safetyRisk": zod.string(),
   "environmentalRisk": zod.string(),
+  "environmentalImpactSummary": zod.string().nullish(),
   "duplicateCount": zod.number(),
   "upvotes": zod.number(),
   "location": zod.string(),

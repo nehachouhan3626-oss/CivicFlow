@@ -1,9 +1,10 @@
 import { useGetDashboardStats, useGetDepartmentWorkload, useGetHeatmapData, useListComplaints } from "@workspace/api-client-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertTriangle, CheckCircle2, Clock, Activity, MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { AlertTriangle, CheckCircle2, Clock, Activity, MapPin, Download } from "lucide-react";
 import { Link } from "wouter";
-import { getSeverityColor, getStatusColor } from "@/lib/colors";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from "recharts";
+import { getSeverityColor } from "@/lib/colors";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function Dashboard() {
@@ -11,6 +12,24 @@ export function Dashboard() {
   const { data: workload, isLoading: workloadLoading } = useGetDepartmentWorkload();
   const { data: heatmap, isLoading: heatmapLoading } = useGetHeatmapData();
   const { data: complaints, isLoading: complaintsLoading } = useListComplaints({ status: "Pending", severity: "Critical" });
+  const { data: allComplaints } = useListComplaints({});
+
+  const handleExportCSV = () => {
+    if (!allComplaints?.length) return;
+    const headers = ["ID", "Title", "Category", "Severity", "Status", "Department", "Location", "People Affected", "Safety Risk", "Environmental Risk", "Priority Score", "Upvotes", "Submitted"];
+    const rows = allComplaints.map(c => [
+      c.id, `"${c.title.replace(/"/g, '""')}"`, c.category, c.severity, c.status,
+      c.department, `"${c.location.replace(/"/g, '""')}"`, c.peopleAffected,
+      c.safetyRisk, c.environmentalRisk, c.priorityScore, c.upvotes,
+      new Date(c.createdAt).toLocaleString()
+    ]);
+    const csv = [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `civicflow-report-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click(); URL.revokeObjectURL(url);
+  };
 
   if (statsLoading || workloadLoading || heatmapLoading || complaintsLoading) {
     return (
@@ -29,9 +48,21 @@ export function Dashboard() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">CivicFlow Dashboard</h1>
-        <p className="text-muted-foreground mt-1">Real-time civic operations overview.</p>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">CivicFlow Dashboard</h1>
+          <p className="text-muted-foreground mt-1">Real-time civic operations overview.</p>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleExportCSV}
+          disabled={!allComplaints?.length}
+          className="border-primary/40 text-primary hover:bg-primary/10 shrink-0"
+        >
+          <Download className="w-4 h-4 mr-2" />
+          Export CSV Report
+        </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

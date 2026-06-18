@@ -63,6 +63,18 @@ export function ComplaintDetail() {
     return <div>Complaint not found</div>;
   }
 
+  const showSmsAlert = (type: "resolved" | "critical", location: string) => {
+    const phone = "+91-XXXXX-" + Math.floor(10000 + Math.random() * 90000);
+    const msg = type === "resolved"
+      ? `✅ CivicFlow Alert: Your complaint at "${location}" has been RESOLVED. Thank you for reporting. — CivicFlow Smart City`
+      : `🚨 CivicFlow Alert: Your complaint at "${location}" has been escalated to CRITICAL priority. Officers have been notified. — CivicFlow Smart City`;
+    toast({
+      title: `📱 Simulated SMS → ${phone}`,
+      description: msg,
+      duration: 7000,
+    });
+  };
+
   const handleStatusUpdate = (status: string) => {
     updateStatusMutation.mutate(
       { id, data: { status } },
@@ -71,6 +83,9 @@ export function ComplaintDetail() {
           queryClient.setQueryData(getGetComplaintQueryKey(id), updated);
           queryClient.invalidateQueries({ queryKey: getListComplaintsQueryKey() });
           toast({ title: "Status Updated", description: `Complaint marked as ${status}` });
+          if (status === "Resolved") {
+            setTimeout(() => showSmsAlert("resolved", complaint.location), 600);
+          }
         }
       }
     );
@@ -84,6 +99,9 @@ export function ComplaintDetail() {
           queryClient.setQueryData(getGetComplaintQueryKey(id), updated);
           queryClient.invalidateQueries({ queryKey: getListComplaintsQueryKey() });
           toast({ title: "Severity Updated", description: `Severity set to ${severity}` });
+          if (severity === "Critical") {
+            setTimeout(() => showSmsAlert("critical", complaint.location), 600);
+          }
         }
       }
     );
@@ -257,6 +275,21 @@ export function ComplaintDetail() {
               </div>
             </CardContent>
           </Card>
+
+          {(complaint as unknown as Record<string, unknown>).environmentalImpactSummary && (
+            <Card className="bg-green-500/5 border-green-500/20">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-sm font-semibold flex items-center gap-2 text-green-400">
+                  🌿 Environmental Impact Analysis
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {String((complaint as unknown as Record<string, unknown>).environmentalImpactSummary)}
+                </p>
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         <div className="space-y-6">

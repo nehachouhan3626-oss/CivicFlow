@@ -20,6 +20,8 @@ export interface Complaint {
   peopleAffected: number;
   safetyRisk: string;
   environmentalRisk: string;
+  /** @nullable */
+  environmentalImpactSummary?: string | null;
   duplicateCount: number;
   upvotes: number;
   location: string;

@@ -19,6 +19,7 @@ Respond ONLY with a valid JSON object (no markdown, no code fences) with these e
   "peopleAffected": <integer estimate>,
   "safetyRisk": "One of: Low, Medium, High, Critical",
   "environmentalRisk": "One of: Low, Medium, High, Critical",
+  "environmentalImpactSummary": "2-3 sentence assessment of environmental consequences — e.g. water wastage, toxic stagnation, ecosystem damage, soil contamination, air pollution. Write 'None detected.' if no environmental risk.",
   "priorityScore": <number 0-100 based on severity, people affected, safety risk>
 }`;
 

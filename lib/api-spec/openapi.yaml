@@ -422,6 +422,8 @@ components:
           type: string
         environmentalRisk:
           type: string
+        environmentalImpactSummary:
+          type: ["string", "null"]
         duplicateCount:
           type: integer
         upvotes:
@@ -471,6 +473,8 @@ components:
         safetyRisk:
           type: string
         environmentalRisk:
+          type: string
+        environmentalImpactSummary:
           type: string
         priorityScore:
           type: number
@@ -590,6 +594,8 @@ components:
         safetyRisk:
           type: string
         environmentalRisk:
+          type: string
+        environmentalImpactSummary:
           type: string
         priorityScore:
           type: number

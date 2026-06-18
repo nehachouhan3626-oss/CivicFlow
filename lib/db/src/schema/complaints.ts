@@ -15,6 +15,7 @@ export const complaintsTable = pgTable("complaints", {
   peopleAffected: integer("people_affected").notNull().default(0),
   safetyRisk: text("safety_risk").notNull().default("Low"),
   environmentalRisk: text("environmental_risk").notNull().default("Low"),
+  environmentalImpactSummary: text("environmental_impact_summary"),
   duplicateCount: integer("duplicate_count").notNull().default(0),
   upvotes: integer("upvotes").notNull().default(0),
   location: text("location").notNull().default("Unknown"),

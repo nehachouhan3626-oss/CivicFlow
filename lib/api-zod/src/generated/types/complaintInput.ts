@@ -16,6 +16,7 @@ export interface ComplaintInput {
   peopleAffected?: number;
   safetyRisk?: string;
   environmentalRisk?: string;
+  environmentalImpactSummary?: string;
   priorityScore?: number;
   latitude?: number;
   longitude?: number;

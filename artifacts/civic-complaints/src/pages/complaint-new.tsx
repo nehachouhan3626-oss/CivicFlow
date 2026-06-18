@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useCallback } from "react";
 import { useLocation } from "wouter";
 import { useCreateComplaint, useAnalyzeComplaintText, useAnalyzeComplaintImage } from "@workspace/api-client-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Brain, Upload, Image as ImageIcon, MapPin, Send, Zap, Loader2, TestTube, CheckCircle2 } from "lucide-react";
+import { Brain, Upload, Image as ImageIcon, MapPin, Send, Zap, Loader2, TestTube, CheckCircle2, Leaf } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { LocationMapPicker } from "@/components/location-map";
 
@@ -29,10 +29,12 @@ export function ComplaintNew() {
     peopleAffected: 0,
     safetyRisk: "",
     environmentalRisk: "",
+    environmentalImpactSummary: "",
     priorityScore: 0,
     imageBase64: "",
     imageMimeType: "",
   });
+  const [isGeocodingLocation, setIsGeocodingLocation] = useState(false);
 
   const createMutation = useCreateComplaint();
   const analyzeTextMutation = useAnalyzeComplaintText();
@@ -67,7 +69,7 @@ export function ComplaintNew() {
   const applyAiResult = (result: {
     title?: string; description?: string; category?: string; severity?: string;
     department?: string; peopleAffected?: number; safetyRisk?: string;
-    environmentalRisk?: string; priorityScore?: number;
+    environmentalRisk?: string; environmentalImpactSummary?: string; priorityScore?: number;
   }, extras?: Partial<typeof form>) => {
     setForm(prev => ({
       ...prev,
@@ -80,11 +82,36 @@ export function ComplaintNew() {
       peopleAffected: result.peopleAffected ?? prev.peopleAffected,
       safetyRisk: result.safetyRisk ?? prev.safetyRisk,
       environmentalRisk: result.environmentalRisk ?? prev.environmentalRisk,
+      environmentalImpactSummary: result.environmentalImpactSummary ?? prev.environmentalImpactSummary,
       priorityScore: result.priorityScore ?? prev.priorityScore,
     }));
     setAiJustFilled(true);
     setTimeout(() => setAiJustFilled(false), 3000);
   };
+
+  const geocodeLocationText = useCallback(async (locationText: string) => {
+    if (!locationText || locationText.length < 4) return;
+    setIsGeocodingLocation(true);
+    try {
+      const resp = await fetch(
+        `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(locationText)}&format=json&limit=1`,
+        { headers: { "Accept-Language": "en" } }
+      );
+      const data = await resp.json();
+      if (data?.length > 0) {
+        const { lat, lon, display_name } = data[0];
+        const latNum = parseFloat(lat);
+        const lngNum = parseFloat(lon);
+        const shortAddr = display_name.split(",").slice(0, 3).join(", ");
+        setForm(prev => ({ ...prev, latitude: latNum, longitude: lngNum, location: shortAddr }));
+        toast({ title: "📍 Location geocoded", description: shortAddr });
+      }
+    } catch {
+      // silently ignore geocoding failures
+    } finally {
+      setIsGeocodingLocation(false);
+    }
+  }, []);
 
   const handleTextAnalysis = () => {
     if (!form.description) {
@@ -151,7 +178,7 @@ export function ComplaintNew() {
       },
       {
         onSuccess: (complaint) => {
-          toast({ title: "✓ Submitted", description: "Your complaint has been submitted successfully." });
+          toast({ title: "✓ Complaint Submitted", description: "Your complaint has been logged and is pending review." });
           setLocation(`/complaints/${complaint.id}`);
         },
         onError: () => {
@@ -233,12 +260,19 @@ export function ComplaintNew() {
               />
               <div className="space-y-1">
                 <Label>Location address</Label>
-                <Input
-                  placeholder="Auto-filled when you click map, or type manually"
-                  value={form.location}
-                  onChange={e => handleInputChange("location", e.target.value)}
-                  className="bg-background text-sm"
-                />
+                <div className="relative">
+                  <Input
+                    placeholder="Type an address then press Enter, or click the map"
+                    value={form.location}
+                    onChange={e => handleInputChange("location", e.target.value)}
+                    onBlur={e => geocodeLocationText(e.target.value)}
+                    onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); geocodeLocationText(form.location); } }}
+                    className="bg-background text-sm pr-8"
+                  />
+                  {isGeocodingLocation && (
+                    <Loader2 className="absolute right-2 top-2.5 w-4 h-4 animate-spin text-muted-foreground" />
+                  )}
+                </div>
                 {form.latitude && form.longitude && (
                   <p className="text-xs text-muted-foreground">
                     📍 {form.latitude.toFixed(5)}, {form.longitude.toFixed(5)}
@@ -438,6 +472,17 @@ export function ComplaintNew() {
                   </Select>
                 </div>
               </div>
+
+              {form.environmentalImpactSummary && (
+                <div className="space-y-1">
+                  <Label className="flex items-center gap-1.5">
+                    <Leaf className="w-3.5 h-3.5 text-green-500" /> Environmental Impact
+                  </Label>
+                  <p className="text-xs text-muted-foreground bg-green-500/5 border border-green-500/20 rounded-md p-2.5 leading-relaxed">
+                    {form.environmentalImpactSummary}
+                  </p>
+                </div>
+              )}
             </CardContent>
             <CardFooter>
               <Button type="submit" className="w-full text-lg h-12" disabled={createMutation.isPending}>
